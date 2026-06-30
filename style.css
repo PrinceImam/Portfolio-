@@ -1,0 +1,479 @@
+/* --- Magazine Reset & Typographic Anchors --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #0b0c0e;
+    color: #e4e6eb;
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: 'Georgia', serif; /* Curated Editorial Font Settings */
+}
+
+/* Monospace configuration for utility accents */
+span, .nav-anchor, .status-token, .infra-label-tag, .objective-index-pill, .contact-tag {
+    font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+}
+
+/* --- Ambient Backplane (Using imam.jpg with clean luxury overlay) --- */
+.magazine-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(rgba(11, 12, 14, 0.94), rgba(11, 12, 14, 0.97)), url('imam.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    z-index: -2;
+}
+
+/* --- Left-Weighted Sidebar Layout Header --- */
+.magazine-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 280px;
+    height: 100vh;
+    background: rgba(11, 12, 14, 0.98);
+    border-right: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 3rem 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    z-index: 9999;
+}
+
+.identity-masthead .owner-title {
+    font-size: 1.6rem;
+    font-weight: bold;
+    color: #ffffff;
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+}
+
+.industry-tag {
+    font-size: 0.72rem;
+    color: #a1a6b4;
+    letter-spacing: 1px;
+}
+
+.nav-stack-deck {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+}
+
+.nav-anchor {
+    text-decoration: none;
+    color: #6c7281;
+    font-size: 0.82rem;
+    font-weight: 600;
+    transition: color 0.25s ease;
+}
+
+.nav-anchor:hover, .nav-anchor.active {
+    color: #ffffff;
+}
+
+/* --- Main Viewport Canvas Layout --- */
+.magazine-content-canvas {
+    margin-left: 280px;
+    padding: 4rem 5%;
+    max-width: 900px;
+}
+
+.magazine-panel {
+    display: none;
+}
+
+/* Single-Page Active Layout Mapping Hook */
+.magazine-panel.active-panel {
+    display: block;
+    animation: magazineReveal 0.5s ease-out forwards;
+}
+
+@keyframes magazineReveal {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Common View Title Settings --- */
+.panel-heading-tag {
+    font-size: 0.85rem;
+    color: #a1a6b4;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 3rem;
+    font-weight: normal;
+}
+
+/* --- Action Triggers --- */
+.magazine-action-btn {
+    display: inline-block;
+    padding: 0.95rem 2.4rem;
+    background-color: transparent;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    font-size: 0.85rem;
+    font-weight: bold;
+    text-decoration: none;
+    transition: all 0.25s ease;
+    cursor: pointer;
+}
+
+.magazine-action-btn:hover {
+    background-color: #ffffff;
+    color: #0b0c0e;
+    border-color: #ffffff;
+}
+
+.separation-btn-offset {
+    margin-top: 2rem;
+}
+
+/* --- Hero Index Block Layout --- */
+.magazine-hero-block {
+    min-height: 65vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.volume-stamp {
+    color: #a1a6b4;
+    font-size: 0.78rem;
+    letter-spacing: 1.5px;
+    margin-bottom: 1.5rem;
+}
+
+.magazine-headline {
+    font-size: 3.2rem;
+    color: #ffffff;
+    font-weight: normal;
+    line-height: 1.15;
+    margin-bottom: 1.8rem;
+    letter-spacing: -1px;
+}
+
+.hero-paragraph-lead {
+    font-size: 1.25rem;
+    color: #a1a6b4;
+    line-height: 1.65;
+    margin-bottom: 3rem;
+}
+
+/* --- Biography Document Layout --- */
+.biography-magazine-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+.asymmetric-media-box {
+    width: 100%;
+    border-radius: 2px;
+    overflow: hidden;
+    background: #141619;
+}
+
+.biography-img-asset {
+    width: 100%;
+    display: block;
+}
+
+.editorial-narrative-block p {
+    font-size: 1.1rem;
+    line-height: 1.85;
+    color: #cbd0db;
+    margin-bottom: 1.5rem;
+}
+
+/* --- Academia Deck Layout --- */
+.magazine-timeline-card {
+    background: rgba(20, 22, 25, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    padding: 3rem;
+}
+
+.card-headline-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card-headline-row h4 {
+    font-size: 1.4rem;
+    font-weight: normal;
+    color: #ffffff;
+}
+
+.status-token {
+    font-size: 0.72rem;
+    background: rgba(255, 255, 255, 0.05);
+    color: #ffffff;
+    padding: 0.2rem 0.6rem;
+    font-weight: bold;
+}
+
+.institution-name-string {
+    color: #ffffff;
+    margin: 0.5rem 0;
+    font-size: 1.15rem;
+}
+
+.timeline-meta-date {
+    font-size: 0.85rem;
+    color: #6c7281;
+    margin-bottom: 1.5rem;
+}
+
+.curriculum-narrative-summary {
+    line-height: 1.75;
+    color: #a1a6b4;
+}
+
+/* --- Linear Metrics Visuals --- */
+.skills-intro-meta {
+    color: #a1a6b4;
+    margin-bottom: 3rem;
+}
+
+.linear-metrics-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 2.2rem;
+}
+
+.metric-text-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.88rem;
+    font-weight: bold;
+    margin-bottom: 0.6rem;
+    color: #ffffff;
+}
+
+.linear-rail-track {
+    width: 100%;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.linear-rail-fill {
+    height: 100%;
+    background-color: #ffffff;
+}
+
+/* --- Project Repositories Layout --- */
+.magazine-repository-card {
+    background: rgba(20, 22, 25, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    padding: 3rem;
+}
+
+.repository-meta-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    color: #6c7281;
+    text-transform: uppercase;
+    margin-bottom: 1.2rem;
+}
+
+.magazine-repository-card h4 {
+    font-size: 1.5rem;
+    font-weight: normal;
+    color: #ffffff;
+}
+
+.technology-stack-line {
+    color: #ffffff;
+    font-size: 0.88rem;
+    margin: 0.5rem 0 1.5rem 0;
+    font-style: italic;
+}
+
+.repository-abstract-text {
+    line-height: 1.8;
+    color: #a1a6b4;
+}
+
+/* --- Registries Credentials Matrix --- */
+.registries-magazine-split {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+.document-rendering-asset {
+    width: 100%;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+}
+
+.registry-narrative-wrapper h4 {
+    font-size: 1.5rem;
+    font-weight: normal;
+    color: #ffffff;
+}
+
+.cert-authority-meta {
+    color: #ffffff;
+    font-size: 0.85rem;
+    margin: 0.4rem 0 1.2rem 0;
+    font-style: italic;
+}
+
+.cert-syllabus-brief {
+    line-height: 1.75;
+    color: #a1a6b4;
+}
+
+/* --- Infrastructure Tools Grid --- */
+.infrastructure-magazine-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+}
+
+.infra-magazine-card {
+    background: rgba(20, 22, 25, 0.4);
+    padding: 2.2rem 1.8rem;
+    border-radius: 2px;
+    border: 1px solid rgba(255, 255, 255, 0.02);
+}
+
+.infra-label-tag {
+    font-size: 0.72rem;
+    color: #6c7281;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 0.6rem;
+}
+
+.infra-value-string {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #ffffff;
+}
+
+/* --- Philosophy Layout Settings --- */
+.magazine-blockquote {
+    font-size: 1.5rem;
+    line-height: 1.65;
+    color: #ffffff;
+    margin-bottom: 2.5rem;
+    border-left: 2px solid #ffffff;
+    padding-left: 2rem;
+    font-style: italic;
+}
+
+.philosophy-body-narrative {
+    line-height: 1.85;
+    color: #a1a6b4;
+}
+
+/* --- Objectives Workflow Mapping --- */
+.objectives-vertical-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.objective-magazine-node {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.5rem;
+    background: rgba(20, 22, 25, 0.4);
+    padding: 2rem;
+    border: 1px solid rgba(255, 255, 255, 0.01);
+}
+
+.objective-index-pill {
+    color: #ffffff;
+    font-weight: bold;
+    font-size: 0.85rem;
+}
+
+.objective-magazine-node p {
+    color: #a1a6b4;
+    line-height: 1.7;
+}
+
+/* --- Correspondence Access Systems --- */
+.correspondence-intro-prompt {
+    margin-bottom: 2.5rem;
+    color: #a1a6b4;
+}
+
+.magazine-contact-card-box {
+    background: rgba(20, 22, 25, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    padding: 3rem;
+    display: inline-block;
+    width: 100%;
+    max-width: 700px;
+}
+
+.magazine-contact-line {
+    font-size: 1.05rem;
+    margin-bottom: 1.4rem;
+}
+
+.magazine-contact-line:last-child {
+    margin-bottom: 0;
+}
+
+.contact-tag {
+    color: #6c7281;
+    font-weight: bold;
+    font-size: 0.85rem;
+    margin-right: 12px;
+}
+
+.contact-link-string {
+    color: #ffffff;
+    text-decoration: none;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.2);
+}
+
+.contact-static-string {
+    color: #ffffff;
+}
+
+/* --- Multi-Screen Viewport Media Toggles --- */
+@media (max-width: 950px) {
+    .magazine-sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+        padding: 2rem 5%;
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .nav-stack-deck {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 0.8rem;
+        margin-top: 1.5rem;
+    }
+    .magazine-content-canvas {
+        margin-left: 0;
+        padding: 3rem 5%;
+        max-width: 100%;
+    }
+    .biography-magazine-layout, .registries-magazine-split {
+        grid-template-columns: 1fr;
+    }
+    .magazine-headline {
+        font-size: 2.2rem;
+    }
+}
